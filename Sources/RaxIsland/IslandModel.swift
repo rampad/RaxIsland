@@ -24,7 +24,7 @@ enum PetMood: String, CaseIterable {
     }
 }
 
-/// Algo que está en marcha (un `isla run`, un turno de Claude…).
+/// Algo que está en marcha (un `raxisland run`, un turno de Claude…).
 struct ActiveTask: Identifiable, Equatable {
     let id: String
     let title: String

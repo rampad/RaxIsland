@@ -109,7 +109,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         }
     }
 
-    // Abrir Isla.app otra vez mientras corre -> ajustes
+    // Abrir RaxIsland.app otra vez mientras corre -> ajustes
     func applicationShouldHandleReopen(_ sender: NSApplication, hasVisibleWindows flag: Bool) -> Bool {
         openSettings()
         return false
@@ -118,7 +118,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     func openSettings() {
         if settingsWindow == nil {
             let w = NSWindow(contentViewController: NSHostingController(rootView: SettingsView(model: model)))
-            w.title = "Ajustes de Isla"
+            w.title = "Ajustes de RaxIsland"
             w.styleMask = [.titled, .closable]
             w.isReleasedWhenClosed = false
             w.center()

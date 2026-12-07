@@ -1,4 +1,4 @@
-// Genera el icono de Isla (1024×1024 PNG): la mascota bajo un notch, sobre un fondo oscuro.
+// Genera el icono de RaxIsland (1024×1024 PNG): la mascota bajo un notch, sobre un fondo oscuro.
 // Uso: swift scripts/make_icon.swift salida.png
 import AppKit
 

@@ -1,7 +1,7 @@
 import AppKit
 
 enum CLI {
-    static let bundleID = "local.isla.notch"
+    static let bundleID = "com.raxorin.raxisland"
 
     static func run(_ args: [String]) -> Int32 {
         let rest = Array(args.dropFirst())
@@ -11,19 +11,19 @@ enum CLI {
         case "shell-done": return shellDone(rest)
         case "claude-hook": return claudeHook()
         case "config":
-            let env = ProcessInfo.processInfo.environment["ISLA_MIN_SECONDS"]
-            print("Mínimo para avisar: \(DevEvent.format(minSeconds()))" + (env != nil ? " (de ISLA_MIN_SECONDS)" : " (de los ajustes)"))
-            print("Isla abierta: \(islaRunning ? "sí" : "no")")
+            let env = ProcessInfo.processInfo.environment["RAXISLAND_MIN_SECONDS"]
+            print("Mínimo para avisar: \(DevEvent.format(minSeconds()))" + (env != nil ? " (de RAXISLAND_MIN_SECONDS)" : " (de los ajustes)"))
+            print("RaxIsland abierta: \(raxIslandRunning ? "sí" : "no")")
             print("Terminal en primer plano: \(terminalFocused() ? "sí" : "no")")
             return 0
         default:
             print("""
             Uso:
-              isla notify [--kind success|error|info] [--title T] [--body B] [--quiet-if-focused]
-              isla run -- <comando> [args...]
-              isla shell-done --cmd C --secs N --code N   (lo usa el hook de zsh)
-              isla claude-hook                            (hooks de Claude Code; JSON por stdin)
-              isla config                                 muestra los ajustes que usa el CLI
+              raxisland notify [--kind success|error|info] [--title T] [--body B] [--quiet-if-focused]
+              raxisland run -- <comando> [args...]
+              raxisland shell-done --cmd C --secs N --code N   (lo usa el hook de zsh)
+              raxisland claude-hook                            (hooks de Claude Code; JSON por stdin)
+              raxisland config                                 muestra los ajustes que usa el CLI
             """)
             return 0
         }
@@ -59,7 +59,7 @@ enum CLI {
         let session = (json["session_id"] as? String ?? "default").filter { $0.isLetter || $0.isNumber || $0 == "-" }
         let project = (json["cwd"] as? String).map { URL(fileURLWithPath: $0).lastPathComponent } ?? ""
         let label = "Claude" + (project.isEmpty ? "" : " · \(project)")
-        let stamp = FileManager.default.temporaryDirectory.appendingPathComponent("isla-claude-\(session)")
+        let stamp = FileManager.default.temporaryDirectory.appendingPathComponent("raxisland-claude-\(session)")
 
         switch event {
         case "UserPromptSubmit":
@@ -88,7 +88,7 @@ enum CLI {
         var cmd = args
         if cmd.first == "--" { cmd.removeFirst() }
         guard !cmd.isEmpty else {
-            FileHandle.standardError.write("isla run: falta el comando\n".data(using: .utf8)!)
+            FileHandle.standardError.write("raxisland run: falta el comando\n".data(using: .utf8)!)
             return 2
         }
         let p = Process()
@@ -106,7 +106,7 @@ enum CLI {
         p.waitUntilExit()
         let secs = Date().timeIntervalSince(start)
         let code = p.terminationStatus
-        // `isla run` es una petición explícita: siempre avisa, sin mínimo de tiempo.
+        // `raxisland run` es una petición explícita: siempre avisa, sin mínimo de tiempo.
         let msg = shellMessage(cmd: name, secs: secs, code: code, minSeconds: 0)!
         deliver(kind: msg.kind, title: msg.title, body: msg.body)
         return code
@@ -163,13 +163,13 @@ enum CLI {
 
     // MARK: Entrega
 
-    /// Mínimo de segundos para avisar: ISLA_MIN_SECONDS si está definida, si no el de los ajustes.
+    /// Mínimo de segundos para avisar: RAXISLAND_MIN_SECONDS si está definida, si no el de los ajustes.
     static func minSeconds() -> Double {
-        if let env = ProcessInfo.processInfo.environment["ISLA_MIN_SECONDS"], let v = Double(env) { return v }
+        if let env = ProcessInfo.processInfo.environment["RAXISLAND_MIN_SECONDS"], let v = Double(env) { return v }
         return (defaults.object(forKey: Pref.minSeconds) as? Double) ?? 15
     }
 
-    /// Ajustes de la app. Desde dentro de Isla.app son los "standard"; desde otra ruta
+    /// Ajustes de la app. Desde dentro de RaxIsland.app son los "standard"; desde otra ruta
     /// (p. ej. una copia suelta del binario) hay que pedirlos por su dominio.
     static var defaults: UserDefaults {
         Bundle.main.bundleIdentifier == bundleID ? .standard : (UserDefaults(suiteName: bundleID) ?? .standard)
@@ -183,14 +183,14 @@ enum CLI {
         return mine == front
     }
 
-    static var islaRunning: Bool {
+    static var raxIslandRunning: Bool {
         !NSRunningApplication.runningApplications(withBundleIdentifier: bundleID).isEmpty
     }
 
-    /// Envía el aviso a la isla; si Isla no está abierta, usa una notificación normal de macOS
+    /// Envía el aviso a la isla; si RaxIsland no está abierta, usa una notificación normal de macOS
     /// (no la abrimos nosotros: si la cerraste, sería por algo).
     static func deliver(kind: String, title: String, body: String, quiet: Bool = false) {
-        if islaRunning {
+        if raxIslandRunning {
             DevEvent.post(kind: kind, title: title, body: body, quiet: quiet)
         } else if !quiet {
             let icon = kind == "success" ? "✅ " : kind == "error" ? "❌ " : ""

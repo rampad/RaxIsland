@@ -87,9 +87,9 @@ struct SettingsView: View {
 
     @StateObject private var ui = SettingsUI()
 
-    /// Línea para ~/.zshrc, apuntando al isla.zsh que viaja dentro de esta copia de la app.
+    /// Línea para ~/.zshrc, apuntando al raxisland.zsh que viaja dentro de esta copia de la app.
     private let hookLine: String = {
-        let path = Bundle.main.path(forResource: "isla", ofType: "zsh") ?? "<ruta de Isla.app>/Contents/Resources/isla.zsh"
+        let path = Bundle.main.path(forResource: "raxisland", ofType: "zsh") ?? "<ruta de RaxIsland.app>/Contents/Resources/raxisland.zsh"
         let home = NSHomeDirectory()
         let short = path.hasPrefix(home) ? "~" + path.dropFirst(home.count) : path
         return "source \(short.replacingOccurrences(of: " ", with: "\\ "))"
@@ -147,7 +147,7 @@ struct SettingsView: View {
                 LabeledContent("Avisar si un comando tarda más de") {
                     Stepper(DevEvent.format(minSeconds), value: $minSeconds, in: 5...600, step: 5)
                 }
-                .help("Para la terminal y para Claude Code. La variable ISLA_MIN_SECONDS, si la defines, manda sobre esto.")
+                .help("Para la terminal y para Claude Code. La variable RAXISLAND_MIN_SECONDS, si la defines, manda sobre esto.")
                 LabeledContent("Duración del aviso") {
                     Stepper("\(Int(peekSeconds)) s", value: $peekSeconds, in: 2...20)
                 }
@@ -159,7 +159,7 @@ struct SettingsView: View {
                 }
             }
 
-            Section("Isla") {
+            Section("RaxIsland") {
                 Toggle("Halo cuando el sistema va forzado", isOn: $showGlow)
                 LabeledContent("Retraso al abrir con el ratón") {
                     HStack {
@@ -188,14 +188,14 @@ struct SettingsView: View {
             } header: {
                 Text("Terminal")
             } footer: {
-                Text("Añade esa línea a ~/.zshrc para recibir un aviso cuando un comando tarde más de \(DevEvent.format(minSeconds)). Si estás mirando la terminal, el aviso se guarda sin interrumpirte. También puedes usar `isla run -- <comando>`.")
+                Text("Añade esa línea a ~/.zshrc para recibir un aviso cuando un comando tarde más de \(DevEvent.format(minSeconds)). Si estás mirando la terminal, el aviso se guarda sin interrumpirte. También puedes usar `raxisland run -- <comando>`.")
                     .font(.caption).foregroundStyle(.secondary)
             }
 
             Section {
                 HStack {
                     Spacer()
-                    Button("Salir de Isla", role: .destructive) { NSApp.terminate(nil) }
+                    Button("Salir de RaxIsland", role: .destructive) { NSApp.terminate(nil) }
                 }
             }
         }

@@ -2,18 +2,18 @@
 import PackageDescription
 
 let package = Package(
-    name: "Isla",
+    name: "RaxIsland",
     platforms: [.macOS(.v14)],
     targets: [
         .executableTarget(
-            name: "Isla",
-            path: "Sources/Isla",
+            name: "RaxIsland",
+            path: "Sources/RaxIsland",
             linkerSettings: [.linkedFramework("IOKit")]
         ),
         .testTarget(
-            name: "IslaTests",
-            dependencies: ["Isla"],
-            path: "Tests/IslaTests"
+            name: "RaxIslandTests",
+            dependencies: ["RaxIsland"],
+            path: "Tests/RaxIslandTests"
         )
     ],
     swiftLanguageVersions: [.v5]

@@ -1,9 +1,9 @@
 #!/bin/zsh
 # Comprueba qué comandos ignora el hook de zsh.  Uso: zsh scripts/test_hook.zsh
-source "${0:A:h}/isla.zsh"
+source "${0:A:h}/raxisland.zsh"
 fails=0
 check() { # check <ignora|avisa> <comando>
-  local got; _isla_ignored "$2" && got=ignora || got=avisa
+  local got; _raxisland_ignored "$2" && got=ignora || got=avisa
   [[ $got == $1 ]] || { echo "✗ '$2': esperaba $1, salió $got"; (( fails++ )) }
 }
 for c in "vim foo" "sudo -E htop" "FOO=1 ssh host" "npm run dev" "pnpm dev" "python3" "tsc --watch" \

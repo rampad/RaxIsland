@@ -1,10 +1,10 @@
 import AppKit
 
 // El mismo binario hace dos cosas:
-//   Isla                      -> arranca la isla en el notch
-//   Isla notify [opciones]    -> envía un aviso a la isla que ya está corriendo
-//   Isla run -- <comando>     -> ejecuta un comando y avisa al terminar
-//   Isla claude-hook          -> hook de Claude Code (JSON por stdin)
+//   RaxIsland                      -> arranca la isla en el notch
+//   RaxIsland notify [opciones]    -> envía un aviso a la isla que ya está corriendo
+//   RaxIsland run -- <comando>     -> ejecuta un comando y avisa al terminar
+//   RaxIsland claude-hook          -> hook de Claude Code (JSON por stdin)
 
 let args = Array(CommandLine.arguments.dropFirst())
 

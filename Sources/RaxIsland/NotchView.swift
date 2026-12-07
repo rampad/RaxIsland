@@ -28,11 +28,11 @@ struct NotchShape: Shape {
 }
 
 /// true cuando nadie puede ver la isla (pantalla apagada o sesión bloqueada): se congelan las animaciones.
-struct IslaPausedKey: EnvironmentKey { static let defaultValue = false }
+struct RaxIslandPausedKey: EnvironmentKey { static let defaultValue = false }
 extension EnvironmentValues {
-    var islaPaused: Bool {
-        get { self[IslaPausedKey.self] }
-        set { self[IslaPausedKey.self] = newValue }
+    var raxIslandPaused: Bool {
+        get { self[RaxIslandPausedKey.self] }
+        set { self[RaxIslandPausedKey.self] = newValue }
     }
 }
 
@@ -63,7 +63,7 @@ struct NotchView: View {
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
         .environment(\.colorScheme, .dark)
-        .environment(\.islaPaused, model.paused)
+        .environment(\.raxIslandPaused, model.paused)
     }
 
     // El halo aparece cuando el sistema va forzado ("respira" más rápido cuanto peor)
@@ -108,7 +108,7 @@ struct NotchView: View {
 struct Heartbeat: View {
     let color: Color
     let cpu: Double
-    @Environment(\.islaPaused) private var paused
+    @Environment(\.raxIslandPaused) private var paused
 
     var body: some View {
         TimelineView(.animation(minimumInterval: 1.0 / 12.0, paused: paused)) { ctx in
@@ -212,7 +212,7 @@ struct ExpandedPanel: View {
                     .font(.system(size: 11, design: .rounded))
                 }
                 if model.events.isEmpty && model.tasks.isEmpty {
-                    Text("Sin avisos.\nPrueba: isla run -- make")
+                    Text("Sin avisos.\nPrueba: raxisland run -- make")
                         .font(.system(size: 10, design: .monospaced)).foregroundStyle(.tertiary)
                 } else if !model.events.isEmpty {
                     ForEach(model.events.prefix(max(1, 4 - model.tasks.count))) { e in

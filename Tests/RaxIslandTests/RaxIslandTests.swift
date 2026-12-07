@@ -1,6 +1,6 @@
 import Foundation
 import Testing
-@testable import Isla
+@testable import RaxIsland
 
 @Suite struct FormatTests {
     @Test func duraciones() {

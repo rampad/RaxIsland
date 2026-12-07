@@ -133,7 +133,7 @@ struct PetView: View {
     /// Fuerza una especie (para las vistas previas); si es nil usa la de los ajustes.
     var species: PetSpecies? = nil
 
-    @Environment(\.islaPaused) private var paused
+    @Environment(\.raxIslandPaused) private var paused
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @AppStorage(Pref.petColor) private var petColor = PetPalette.crema.rawValue
     @AppStorage(Pref.petSpecies) private var petSpecies = PetSpecies.gato.rawValue

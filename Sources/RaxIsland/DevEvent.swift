@@ -12,7 +12,7 @@ struct DevEvent: Identifiable, Equatable {
     /// (p. ej. porque ya estás mirando la terminal).
     var quiet = false
 
-    static let notificationName = Notification.Name("com.isla.devEvent")
+    static let notificationName = Notification.Name("com.raxorin.raxisland.devEvent")
 
     static func post(kind: String, title: String, body: String, quiet: Bool = false) {
         DistributedNotificationCenter.default().postNotificationName(
